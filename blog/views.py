@@ -3,6 +3,7 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from .models import Post, Category
+from .forms import PostForm
 
 class PostListView(ListView):
     model = Post
@@ -27,7 +28,7 @@ class PostDetailView(DetailView):
 
 class PostCreateView(CreateView):
     model = Post
-    fields = ["title", "content", "category", "tags", "status"]
+    form_class = PostForm
     template_name = "blog/post_form.html"
 
     def get_success_url(self):
@@ -35,7 +36,7 @@ class PostCreateView(CreateView):
 
 class PostUpdateView(UpdateView):
     model = Post
-    fields = ["title", "content", "category", "tags", "status"]
+    form_class = PostForm
     template_name = "blog/post_form.html"
 
     def get_success_url(self):
