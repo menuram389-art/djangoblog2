@@ -1,4 +1,5 @@
-﻿from django.db import models
+﻿from django.conf import settings
+from django.db import models
 from django.utils.text import slugify
 from PIL import Image
 
@@ -19,6 +20,9 @@ class Post(models.Model):
 
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True, blank=True)
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="posts"
+    )
     content = models.TextField()
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="published")
     category = models.ForeignKey(

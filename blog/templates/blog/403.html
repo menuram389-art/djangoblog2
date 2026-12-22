@@ -1,0 +1,7 @@
+﻿{% extends "blog/base.html" %}
+{% block title %}Forbidden{% endblock %}
+{% block content %}
+<h1>403 - Not allowed</h1>
+<p>You don't have permission to do that.</p>
+<a href="{% url 'home' %}" class="btn btn-primary">Back to home</a>
+{% endblock %}
