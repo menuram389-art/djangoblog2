@@ -1,13 +1,12 @@
-﻿import os
+﻿import os 
 from dotenv import load_dotenv
-
-load_dotenv()
-
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-akwap0vcuzi$1n4z+6c&gvqndve*6jsu=mi$-l6fp075z+&s2c'
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 DEBUG = True
 
@@ -21,7 +20,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'blog',
-    'debug_toolbar',
 ]
 
 MIDDLEWARE = [
@@ -32,7 +30,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'debug_toolbar.middleware.DebugToolbarMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -55,7 +52,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
-    "default": {
+    'default': {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": os.getenv("DB_NAME"),
         "USER": os.getenv("DB_USER"),
@@ -98,5 +95,4 @@ MAILERS = {
 
 STATICFILES_DIRS = [BASE_DIR / 'blog' / 'static']
 
-INTERNAL_IPS = ['127.0.0.1']
 

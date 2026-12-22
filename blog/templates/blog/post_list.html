@@ -1,0 +1,26 @@
+﻿{% extends "blog/base.html" %}
+{% block title %}Posts{% endblock %}
+{% block content %}
+  <h1>Blog Posts</h1>
+  {% for post in page_obj %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h5">{{ post.title }}</h2>
+        <p class="text-muted">{{ post.category|default:"Uncategorized" }} | {{ post.created_at|date:"Y-m-d" }}</p>
+        <p>{{ post.content|truncatewords:30 }}</p>
+      </div>
+    </div>
+  {% empty %}
+    <p>No posts yet.</p>
+  {% endfor %}
+
+  <nav>
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+  </nav>
+{% endblock %}
