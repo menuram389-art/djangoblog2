@@ -15,7 +15,7 @@ class PostListView(ListView):
     paginate_by = 6
 
     def get_queryset(self):
-        qs = Post.objects.filter(status="published").order_by("-created_at")
+        qs = (Post.objects.filter(status="published").select_related("category", "author").prefetch_related("tags").order_by("-created_at"))
         category_slug = self.request.GET.get("category")
         if category_slug:
             qs = qs.filter(category__name__iexact=category_slug)
@@ -109,3 +109,4 @@ def contact(request):
 
 def custom_403(request, exception=None):
     return render(request, "blog/403.html", status=403)
+
