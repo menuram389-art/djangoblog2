@@ -1,5 +1,7 @@
-﻿from django.contrib.auth import login
+﻿from django.contrib import messages
+from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import Q
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView
@@ -26,7 +28,12 @@ class PostDetailView(DetailView):
     context_object_name = "post"
 
     def get_queryset(self):
-        return Post.objects.filter(status="published")
+        posts = Post.objects.filter(status="published")
+        if self.request.user.is_authenticated:
+            posts = Post.objects.filter(
+                Q(status="published") | Q(author=self.request.user)
+            )
+        return posts
 
 class PostCreateView(LoginRequiredMixin, CreateView):
     model = Post
@@ -36,6 +43,7 @@ class PostCreateView(LoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.author = self.request.user
+        messages.success(self.request, "Post published successfully!")
         return super().form_valid(form)
 
     def get_success_url(self):
@@ -50,6 +58,10 @@ class PostUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     def test_func(self):
         return self.get_object().author == self.request.user
 
+    def form_valid(self, form):
+        messages.success(self.request, "Post updated.")
+        return super().form_valid(form)
+
     def get_success_url(self):
         return reverse_lazy("post_detail", kwargs={"slug": self.object.slug})
 
@@ -61,6 +73,10 @@ class PostDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
     def test_func(self):
         return self.get_object().author == self.request.user
+
+    def form_valid(self, form):
+        messages.success(self.request, "Post deleted.")
+        return super().form_valid(form)
 
 class MyPostsView(LoginRequiredMixin, ListView):
     model = Post
